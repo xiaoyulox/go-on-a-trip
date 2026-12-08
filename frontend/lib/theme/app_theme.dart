@@ -341,6 +341,8 @@ ThemeData buildTripTheme(TripPalette p) {
     outline: p.border,
   );
 
+  // CnFont 是可选字体族：pubspec 里注册了 assets/fonts 下的中文字体时才生效，
+  // 没注册时 Flutter 自动回退到系统字体（PingFang SC / Noto Sans CJK），不影响构建。
   final base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: 'CnFont');
 
   return base.copyWith(

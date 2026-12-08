@@ -67,15 +67,15 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/fonts/
     - assets/lottie/
 
-  # Bundle a Chinese font so Flutter Web (CanvasKit) renders CJK glyphs
-  # instead of tofu boxes when Google's Noto font CDN is unreachable.
-  fonts:
-    - family: CnFont
-      fonts:
-        - asset: assets/fonts/HiraginoSansGB.ttc
+  # 中文字体：仓库不含 assets/fonts/HiraginoSansGB.ttc（22MB 苹果版权字体，不可分发）。
+  # 未注册 CnFont 时 Flutter 会自动回退到系统字体（macOS 的 PingFang SC 等），构建不受影响。
+  # 想用回 Hiragino：把字体放到 assets/fonts/，再取消下面几行注释。
+  # fonts:
+  #   - family: CnFont
+  #     fonts:
+  #       - asset: assets/fonts/HiraginoSansGB.ttc
 
   # To add assets to your application, add an assets section, like this:
   # assets:
