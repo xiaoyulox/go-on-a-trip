@@ -1,0 +1,26 @@
+# Secrets & env
+.env
+backend/.env
+
+# Build artifacts
+*.exe
+*.log
+.DS_Store
+
+# User uploaded photos (check-ins)
+uploads/
+
+# Bundled CJK font (22MB, Apple proprietary — not redistributable)
+frontend/assets/fonts/*.ttc
+
+# IDE / local tooling
+.trae/
+.uploads/
+*.iml
+
+# Flutter build outputs
+frontend/build/
+frontend/.dart_tool/
+frontend/.packages
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
