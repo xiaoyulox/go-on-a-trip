@@ -181,9 +181,21 @@ class _MapPageState extends State<MapPage> {
                 ],
               ),
               const SizedBox(height: 6),
-              Text(
-                spot.landmark.isEmpty ? '吉林市 · 打卡地标' : '打卡地标 · ${spot.landmark}',
-                style: TextStyle(fontSize: 12.5, color: p.textSecondary, letterSpacing: 0.6),
+              Row(
+                children: [
+                  SoftTag(spot.category.label,
+                      icon: spot.category.icon, color: spot.category.color),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      spot.landmark.isEmpty ? '吉林市 · 打卡地标' : '打卡地标 · ${spot.landmark}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontSize: 12.5, color: p.textSecondary, letterSpacing: 0.6),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Floaty(distance: 4, child: CabinScene(height: 130)),
@@ -401,43 +413,39 @@ class _MapPageState extends State<MapPage> {
     );
   }
 
-  /// 让 OSM 写实地图柔和下来的颜色矩阵见 [mapColorMatrix]。
-
+  /// 用分类图标 + 分类色区分不同性质的景点。
+  /// OSM 写实地图柔和下来的颜色矩阵见 [mapColorMatrix]。
   Marker _marker(Attraction s, TripPalette p) {
+    final c = s.category;
     return Marker(
       point: LatLng(s.lat, s.lng),
       width: 46,
       height: 46,
       child: GestureDetector(
         onTap: () => _openPlaceDetail(s),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: p.isDark
-                      ? const [Color(0xFFFFE6C9), Color(0xFFFFC9D8)]
-                      : const [Color(0xFFFFFFFF), Color(0xFFFFF0F5)],
-                ),
-                border: Border.all(color: p.accent.withValues(alpha: 0.65), width: 1.6),
-                boxShadow: [
-                  BoxShadow(
-                    color: p.accent.withValues(alpha: 0.42),
-                    blurRadius: 14,
-                    spreadRadius: 1,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: const Icon(Icons.local_florist_rounded, size: 17, color: Color(0xFFE28FA8)),
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: p.isDark
+                  ? [c.color.withValues(alpha: 0.95), c.color.withValues(alpha: 0.7)]
+                  : [Colors.white, c.color.withValues(alpha: 0.34)],
             ),
-          ],
+            border: Border.all(color: c.color.withValues(alpha: 0.72), width: 1.6),
+            boxShadow: [
+              BoxShadow(
+                color: c.color.withValues(alpha: 0.34),
+                blurRadius: 14,
+                spreadRadius: 1,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Icon(c.icon, size: 17, color: p.isDark ? Colors.white : c.color),
         ),
       ),
     );

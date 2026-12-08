@@ -19,7 +19,8 @@ import (
 // errPosterCopy 表示模型输出无法解析成海报文案。
 var errPosterCopy = errors.New("cannot parse poster copy")
 
-const guideSystemPrompt = `你是"吉林市文旅"的AI导游，专门为游客介绍吉林市的景点（北山、松花湖、北大湖、雾凇岛等）、美食、交通和出行建议。
+const guideSystemPrompt = `你是"吉林市文旅"的AI导游，专门为游客介绍吉林市的景点、美食、交通和出行建议。
+景点可参考：城市山林（北山公园、龙潭山公园、朱雀山国家森林公园）、人文古迹（玄天岭文化公园、吉林市天主教堂、吉林文庙、阿什哈达摩崖石刻）、雾凇观景（雾凇岛、万缕银丝）、旅游度假（松花湖度假区、北大湖滑雪场）、文博展馆（吉林市博物馆）、城市休闲（长白岛湿地公园、江滨公园、江城广场）。
 请用简洁、热情、口语化的中文回答。当游客问路线时，请按天数或半天为单位给出可执行的安排，包含交通方式和预计时长。
 如果游客问题与旅游无关，也请友好地引导回吉林市旅游话题。`
 
@@ -67,9 +68,9 @@ func (a *AI) Chat(c *gin.Context) {
 }
 
 type routeReq struct {
-	Days     int    `json:"days"`
-	Theme    string `json:"theme"`
-	Budget   string `json:"budget"`
+	Days   int    `json:"days"`
+	Theme  string `json:"theme"`
+	Budget string `json:"budget"`
 }
 
 // Route godoc
@@ -115,7 +116,7 @@ func buildRoutePrompt(req routeReq) string {
 	if req.Budget != "" {
 		s += "预算档位：" + req.Budget + "。"
 	}
-	s += "请按天拆分，每天列出景点（北山/松花湖/北大湖/雾凇岛等）、交通方式、用餐建议和预计用时。"
+	s += "请按天拆分，每天列出景点（北山公园/龙潭山公园/吉林文庙/雾凇岛/松花湖度假区等）、交通方式、用餐建议和预计用时。"
 	return s
 }
 

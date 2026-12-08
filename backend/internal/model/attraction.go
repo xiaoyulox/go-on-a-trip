@@ -13,8 +13,20 @@ type Attraction struct {
 	Intro          string  `json:"intro"`
 	ImageURL       string  `json:"image_url"`
 	Recommendation float64 `json:"recommendation"`
+	// Category is one of the six spot categories (see Category* constants).
+	Category string `json:"category"`
 	// Landmark is the iconic building/tower used as the check-in target.
-	Landmark     string  `json:"landmark"`
-	LandmarkLat  float64 `json:"landmark_lat"`
-	LandmarkLng  float64 `json:"landmark_lng"`
+	Landmark    string  `json:"landmark"`
+	LandmarkLat float64 `json:"landmark_lat"`
+	LandmarkLng float64 `json:"landmark_lng"`
 }
+
+// Spot categories. The frontend maps each one to an icon.
+const (
+	CategoryCityForest = "城市山林"
+	CategoryHeritage   = "人文古迹"
+	CategoryRime       = "雾凇观景"
+	CategoryResort     = "旅游度假"
+	CategoryMuseum     = "文博展馆"
+	CategoryLeisure    = "城市休闲"
+)
